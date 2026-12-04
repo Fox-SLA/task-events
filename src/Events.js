@@ -27,10 +27,14 @@ export function createLink() {
   const link = document.createElement('a');
   link.href = 'https://tensor.ru/';
   link.textContent = 'tensor';
-  link.addEventListener('click', (event) => {
-    event.preventDefault();
-    link.append(' ', link.href);
-  }, { once: true });
+  link.addEventListener(
+    'click',
+    (event) => {
+      event.preventDefault();
+      link.textContent += ' ' + link.href;
+    },
+    { once: true },
+  );
   document.body.append(link);
 }
 
@@ -42,7 +46,7 @@ export function createList() {
   list.addEventListener('click', (event) => {
     const item = event.target;
     if (item instanceof HTMLLIElement && item.parentElement === list) {
-      item.append('!');
+      item.textContent += '!';
     }
   });
   button.addEventListener('click', () => list.append(makeItem('Пункт')));
